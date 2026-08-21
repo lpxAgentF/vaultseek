@@ -9,6 +9,9 @@ returns the section headed **Starter maintenance**, which contains neither "brea
 No API key. No account. No database. No network call once the model is cached. Your notes are read
 from disk and stay there.
 
+Built by Nirbhay Matta. If you want it adapted to your own setup, or just want to ask
+something about it, see [Work with me](#work-with-me).
+
 ---
 
 ## Prerequisites
@@ -84,14 +87,14 @@ python3 vaultseek.py --vault ~/notes search "onboarding checklist" -k 10
 
 Or set it once:
 
-**macOS / Linux** — add it to `~/.zshrc` or `~/.bashrc` to make it stick:
+**macOS / Linux**; add it to `~/.zshrc` or `~/.bashrc` to make it stick:
 
 ```bash
 export VAULTSEEK_VAULT=~/notes
 python3 vaultseek.py search "quarterly goals"
 ```
 
-**Windows PowerShell** — `setx` persists it for new sessions:
+**Windows PowerShell**; `setx` persists it for new sessions:
 
 ```powershell
 setx VAULTSEEK_VAULT "$HOME\notes"
@@ -144,7 +147,7 @@ The one real dependency question is [fastembed](https://github.com/qdrant/fastem
 `onnxruntime` wheel underneath it. Both publish macOS wheels including Apple Silicon (`arm64`), so
 `pip` should resolve without building anything. Expect the model download and first-run timings to
 be broadly similar, and CPU inference on Apple Silicon to be at least as fast as the Windows numbers
-above — but that is reasoning, not a measurement, so it is not presented as one.
+above; but that is reasoning, not a measurement, so it is not presented as one.
 
 **If you run it on macOS or Linux, please open an issue saying whether it worked and roughly how
 long indexing took.** That is the fastest way this table stops saying "not tested".
@@ -209,9 +212,28 @@ What was tried, what broke, and why the current shape is the shape.
 
 That is the whole thing, in one file of a few hundred lines. It is meant to be read and modified.
 
-## Licence and commercial use
+## Work with me
+
+I built this for my own notes and put it out because it might save you the afternoon it saved me.
+
+If it is close to what you need but not quite there, that gap is usually a short piece of work.
+What people tend to ask for:
+
+- **Shaped to your setup**; a different embedding model, a different vault layout, incremental
+  indexing, or the whole thing wired into a tool you already run
+- **Hosted or managed**, so nobody on your side has to keep a Python script alive
+- **Pointed at your own corpus**; the same idea works on support tickets, contracts, research
+  papers, or a company wiki, none of which are markdown notes
+- **Something adjacent**; this is a small example of the kind of thing I build
+
+Company work and personal projects are both fine, and I am happy to say up front when something is
+not worth paying for.
+
+If you just want to ask how it works, tell me it broke, or point out that I got something wrong,
+that is welcome too and costs nothing.
+
+**nirbhaym95@gmail.com**
+
+## Licence
 
 MIT. Use it, fork it, ship it inside your own product, no permission needed. See [LICENSE](LICENSE).
-
-If you want this shaped to your own setup, a hosted or managed version, or the same idea built
-against a different corpus, that is work I take on commercially: **nirbhaym95@gmail.com**.
