@@ -19,3 +19,6 @@ dist/
 
 # Model cache
 .fastembed_cache/
+
+# Local QA gate config, not part of the published tool.
+.preflight-allow
