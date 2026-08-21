@@ -1,0 +1,21 @@
+# The index stores the TEXT of your notes, not just vectors. Never commit it.
+.vaultseek-index.json
+*-index.json
+.vaultseek/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Model cache
+.fastembed_cache/
