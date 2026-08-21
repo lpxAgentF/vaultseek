@@ -98,7 +98,7 @@ def load_model():
     except ImportError:
         sys.exit(
             "vaultseek: fastembed is not installed.\n"
-            "  pip install -r requirements.txt"
+            f"  {Path(sys.executable).name} -m pip install -r requirements.txt"
         )
     return TextEmbedding(model_name=MODEL_NAME)
 

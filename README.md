@@ -15,7 +15,10 @@ from disk and stay there.
 
 You need all of these before anything below works.
 
-- **Python 3.9 or newer.** Check with `python --version`.
+- **macOS, Linux, or Windows.** Pure Python, no compiled extensions of its own, no OS-specific
+  calls. See [Platform support](#platform-support) for what has actually been tested.
+- **Python 3.9 or newer.** Check with `python3 --version` (macOS/Linux) or `python --version`
+  (Windows).
 - **About 400 MB of free disk space.** The embedding model is roughly 90 MB, its runtime brings the
   rest.
 - **A one-time internet connection**, to download the model on first run. Everything after that is
@@ -25,19 +28,33 @@ You need all of these before anything below works.
 
 ## Install
 
+**macOS / Linux**
+
 ```bash
 git clone https://github.com/lpxAgentF/vaultseek.git
 cd vaultseek
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
+
+**Windows** (PowerShell or CMD)
+
+```powershell
+git clone https://github.com/lpxAgentF/vaultseek.git
+cd vaultseek
+python -m pip install -r requirements.txt
+```
+
+On macOS and Linux the script is executable, so `./vaultseek.py` works too once dependencies are
+installed. Everywhere below, use `python3` on macOS/Linux and `python` on Windows.
 
 ## Time to first result
 
-Measured on a Windows laptop, Python 3.12, no GPU.
+Measured on a Windows laptop, Python 3.12, no GPU. These are the only numbers actually measured;
+see [Platform support](#platform-support) before assuming them elsewhere.
 
 | Step | First run | Later runs |
 |---|---|---|
-| `pip install -r requirements.txt` | 1-2 min | - |
+| `python3 -m pip install -r requirements.txt` | 1-2 min | - |
 | `vaultseek index`, small vault (3 notes) | ~7 s, including model download | ~3 s |
 | `vaultseek index`, 400 notes / 1,787 chunks | ~1 min 40 s | ~1 min 40 s |
 | `vaultseek search "..."` | ~5 s | ~5 s |
@@ -53,22 +70,31 @@ floor.
 ```bash
 # index the folder you are standing in
 cd ~/notes
-python vaultseek.py index
+python3 vaultseek.py index
 
 # then search it
-python vaultseek.py search "what did I decide about pricing"
+python3 vaultseek.py search "what did I decide about pricing"
 ```
 
 Point it somewhere else, from anywhere:
 
 ```bash
-python vaultseek.py --vault ~/notes search "onboarding checklist" -k 10
+python3 vaultseek.py --vault ~/notes search "onboarding checklist" -k 10
 ```
 
 Or set it once:
 
+**macOS / Linux** — add it to `~/.zshrc` or `~/.bashrc` to make it stick:
+
 ```bash
-export VAULTSEEK_VAULT=~/notes     # Windows: setx VAULTSEEK_VAULT C:\notes
+export VAULTSEEK_VAULT=~/notes
+python3 vaultseek.py search "quarterly goals"
+```
+
+**Windows PowerShell** — `setx` persists it for new sessions:
+
+```powershell
+setx VAULTSEEK_VAULT "$HOME\notes"
 python vaultseek.py search "quarterly goals"
 ```
 
@@ -97,6 +123,31 @@ Re-run `index` after you add or edit notes. The index is a snapshot, not a live 
 
 The tool prints this reminder every time it finishes indexing. This repository's own `.gitignore`
 already excludes it.
+
+## Platform support
+
+Honest about the difference between "written to be portable" and "tested".
+
+| Platform | Status |
+|---|---|
+| Windows 11, Python 3.12 | **Tested.** Every number in this README was measured here |
+| macOS (Intel and Apple Silicon) | **Expected to work, not tested.** See below |
+| Linux | **Expected to work, not tested** |
+
+There is nothing Windows-specific in the code. Paths go through `pathlib` throughout, results are
+printed as POSIX-style relative paths, `~` is expanded via `expanduser()`, and there are no shell
+calls, no registry access, and no compiled extensions of vaultseek's own. The repository enforces LF
+line endings via `.gitattributes`, so the shebang survives a clone onto macOS or Linux, and
+`vaultseek.py` is committed with its executable bit set.
+
+The one real dependency question is [fastembed](https://github.com/qdrant/fastembed) and the
+`onnxruntime` wheel underneath it. Both publish macOS wheels including Apple Silicon (`arm64`), so
+`pip` should resolve without building anything. Expect the model download and first-run timings to
+be broadly similar, and CPU inference on Apple Silicon to be at least as fast as the Windows numbers
+above — but that is reasoning, not a measurement, so it is not presented as one.
+
+**If you run it on macOS or Linux, please open an issue saying whether it worked and roughly how
+long indexing took.** That is the fastest way this table stops saying "not tested".
 
 ## What it cannot do
 
@@ -138,6 +189,13 @@ What was tried, what broke, and why the current shape is the shape.
   hash per record, and re-embed only files whose hash moved.
 - **A larger embedding model.** `all-MiniLM-L6-v2` is small, fast on CPU, and good enough that the
   retrieval examples above work. Bigger models were not benchmarked, so no claim is made either way.
+- **A Windows-only README on a cross-platform tool.** The first draft documented `pip`, bare
+  `python`, and `setx` only. The code was already portable, but on macOS `python` frequently does
+  not exist at all, so the very first command in the README would have failed for a large share of
+  readers. Now every example gives both forms. Two related traps were closed at the same time:
+  a shebang committed with CRLF fails on macOS and Linux with a misleading `bad interpreter` error,
+  so `.gitattributes` pins LF; and the "install it" hint printed on a missing dependency now names
+  the interpreter actually running (`sys.executable`) instead of guessing `pip`.
 
 ## How it works
 
