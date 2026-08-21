@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 vaultseek - local semantic search over a folder of markdown notes.
 

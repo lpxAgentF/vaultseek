@@ -1,0 +1,7 @@
+# Enforce LF in the repository regardless of the committer's core.autocrlf.
+# The shebang in vaultseek.py breaks on macOS and Linux if it arrives with CRLF
+# ("bad interpreter"), so this is correctness, not style.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
