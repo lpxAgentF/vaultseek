@@ -50,6 +50,14 @@ python -m pip install -r requirements.txt
 On macOS and Linux the script is executable, so `./vaultseek.py` works too once dependencies are
 installed. Everywhere below, use `python3` on macOS/Linux and `python` on Windows.
 
+**Not tech-savvy?** You do not have to do any of this yourself. Paste this to ChatGPT, Claude or
+whichever assistant you use:
+
+> Set up https://github.com/lpxAgentF/vaultseek on my computer and explain what it does as you go.
+
+This repo ships an [AGENTS.md](AGENTS.md) written for exactly that, so your assistant gets the steps,
+the gotchas and the plain-language explanations rather than guessing.
+
 ## Time to first result
 
 Measured on a Windows laptop, Python 3.12, no GPU. These are the only numbers actually measured;
