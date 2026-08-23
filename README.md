@@ -176,6 +176,10 @@ Stated plainly so you can decide before installing, not after.
   quality on non-English notes is untested.
 - **Chunking is structural, not semantic.** It splits on markdown headings and then paragraphs at
   800 characters. A note with no headings and one enormous paragraph chunks badly.
+- **Abstract questions work less well than concrete ones.** Measured on a real 119-note, 2,293-chunk
+  vault: questions with a concrete subject ("what is my notice period", "COMPASS points requirement")
+  put the right passage first. Questions that need joining two ideas ("which model did we reject and
+  why") often do not. It retrieves passages; it does not reason across them.
 - **Scores are relative, not absolute.** `0.61` is meaningful compared to the other results in the
   same query, not as a confidence value. There is no threshold below which a result is "wrong".
 
@@ -198,6 +202,12 @@ What was tried, what broke, and why the current shape is the shape.
 - **Incremental re-indexing by file hash.** Deliberately not built. It is the right next feature and
   it doubles the size of this program. If you want it, the change is: store `mtime` and a content
   hash per record, and re-embed only files whose hash moved.
+- **Printing results without touching the console encoding.** On Windows the console defaults to
+  cp1252, and a search whose matching passage contained a single "≈" died with
+  `UnicodeEncodeError`. Real notes are full of arrows, curly quotes, maths symbols and emoji; the
+  synthetic vaults used in testing were pure ASCII, so this survived every test and appeared the
+  first time it ran against a real 2,300-chunk vault. Output now keeps the console's own encoding and
+  replaces what it cannot draw, so it degrades to a "?" instead of a crash.
 - **A larger embedding model.** `all-MiniLM-L6-v2` is small, fast on CPU, and good enough that the
   retrieval examples above work. Bigger models were not benchmarked, so no claim is made either way.
 - **A Windows-only README on a cross-platform tool.** The first draft documented `pip`, bare

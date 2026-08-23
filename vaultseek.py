@@ -21,7 +21,17 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
+
+# Real notes contain arrows, curly quotes, maths symbols and emoji. A Windows
+# console defaults to cp1252 and raises UnicodeEncodeError on all of them, which
+# crashed a search whose only crime was matching a passage containing "≈".
+# Keep the console's own encoding and replace what it cannot draw.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(errors="replace")
+    except (AttributeError, ValueError):  # non-standard stream, or already fine
+        pass
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 INDEX_FILENAME = ".vaultseek-index.json"
